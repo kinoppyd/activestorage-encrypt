@@ -41,6 +41,29 @@ class AttachmentTest < StorageTest
     assert_equal "first", secret.download
   end
 
+  def test_declaration_preserves_standard_options_and_validates_encryption
+    model = Class.new(ActiveRecord::Base) { self.table_name = "users" }
+    service_name = Rails.configuration.active_storage.service
+    yielded = nil
+    model.has_one_attached(:file, encryption: false, dependent: :purge, service: service_name) { |r| yielded = r }
+    reflection = model.reflect_on_attachment(:file)
+    assert_same reflection, yielded
+    assert_equal service_name, reflection.options[:service_name]
+    assert_equal :purge, reflection.options[:dependent]
+    refute reflection.options[:encryption]
+    assert_raises(ArgumentError) { model.has_one_attached(:invalid, encryption: "true") }
+  end
+
+  def test_replacing_an_attachment_keeps_its_format_and_fresh_nonce
+    first = attach(@user.secret, "same")
+    second = attach(@user.secret, "same")
+    refute_equal first.key, second.key
+    refute_equal raw_bytes(first), raw_bytes(second)
+    assert_equal second.id, @user.reload.secret.blob.id
+    @user.secret.purge
+    refute ActiveStorage::Encrypt::Entry.exists?(blob_id: second.id)
+  end
+
   def test_authentication_failure_never_yields_and_tempfiles_are_removed
     blob = attach(@user.secret, "classified")
     valid = raw_bytes(blob)

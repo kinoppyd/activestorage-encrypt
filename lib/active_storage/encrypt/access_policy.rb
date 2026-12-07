@@ -16,6 +16,15 @@ module ActiveStorage
         !encrypted_file? && super
       end
 
+      # Rails' class-level compose delegates here with raw storage keys.
+      def compose(keys)
+        sources = ActiveStorage::Blob.where(key: keys).select(:id)
+        if encrypted_file? || Entry.where(blob_id: sources).exists?
+          raise Unsupported, "Cannot compose encrypted blobs"
+        end
+        super
+      end
+
       private
 
       def analyzer_class
@@ -26,13 +35,6 @@ module ActiveStorage
         allowed = [ActiveStorage::Analyzer::ImageAnalyzer::Vips, ActiveStorage::Analyzer::ImageAnalyzer::ImageMagick,
           ActiveStorage::Analyzer::VideoAnalyzer, ActiveStorage::Analyzer::AudioAnalyzer]
         allowed.include?(candidate) ? candidate : ActiveStorage::Analyzer::NullAnalyzer
-      end
-    end
-
-    module BlobComposition
-      def compose(blobs, **options)
-        raise Unsupported, "Cannot compose encrypted blobs" if blobs.any?(&:encrypted_file?)
-        super
       end
     end
 

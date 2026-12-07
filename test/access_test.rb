@@ -44,6 +44,9 @@ class AccessTest < StorageTest
     end
     assert_raises(ActiveStorage::Encrypt::Unsupported) { @blob.download_chunk(0..1) }
     assert_raises(ActiveStorage::Encrypt::Unsupported) { ActiveStorage::Blob.compose([@blob], filename: "parts") }
+    plain = attach(@user.avatar, "ordinary")
+    assert_raises(ActiveStorage::Encrypt::Unsupported) { @blob.compose([plain.key]) }
+    assert_equal "confidential", @blob.download
     assert_raises(ActiveStorage::InvariableError) { @blob.variant(resize_to_limit: [1, 1]) }
     assert_raises(ActiveStorage::UnpreviewableError) { @blob.preview(resize_to_limit: [1, 1]) }
     @blob.preprocessed(resize_to_limit: [1, 1])

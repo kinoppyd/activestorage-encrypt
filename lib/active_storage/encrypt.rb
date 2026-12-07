@@ -14,7 +14,6 @@ module ActiveStorage
         ActiveSupport.on_load(:active_storage_blob) do
           prepend BlobIO
           prepend BlobAccess
-          singleton_class.prepend(BlobComposition)
           after_create :persist_encryption_entry
         end
       end
