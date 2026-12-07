@@ -42,6 +42,7 @@ end
 
 class User < ActiveRecord::Base
   has_one_attached :avatar
+  has_one_attached :secret, encryption: true
 end
 
 class StorageTest < Minitest::Test
