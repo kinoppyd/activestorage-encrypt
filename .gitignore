@@ -1,0 +1,7 @@
+/.bundle/
+/Gemfile.lock
+/tmp/
+/pkg/
+*.gem
+/test/dummy/log/
+/test/dummy/tmp/
