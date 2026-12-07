@@ -11,6 +11,7 @@ module Dummy
     config.secret_key_base = "test-only-" * 12
     config.logger = Logger.new(File::NULL)
     config.hosts.clear
+    config.action_controller.allow_forgery_protection = false
     config.active_job.queue_adapter = :test
     config.active_storage.service = ENV["S3_TEST_ENDPOINT"] ? :s3 : :local
     config.active_storage.service_configurations = {
