@@ -36,7 +36,7 @@ end
 
 ## 1. 対応範囲とテスト環境を決める
 
-- [x] Gem名の候補を `active_storage_encrypt`、読み込みを `require "active_storage/encrypt"`、名前空間を `ActiveStorage::Encrypt` として、既存Gemとの名前の衝突を確認する。
+- [x] Gem名を `activestorage_encrypt`、読み込みを `require "active_storage/encrypt"`、名前空間を `ActiveStorage::Encrypt` とし、既存Gemとの名前の衝突を確認した。
 - [x] まずRails 8.1系を候補に、対応するRuby・Active Storageの組み合わせをgemspecとCIに固定する。Gemの骨組み、Railtie、SQLiteを使うダミーRailsアプリ、上記のUserモデルを用意する。
 - [x] 高速なテストにはDiskService、S3の結合テストには同じ設定を両添付が参照するS3互換環境を使う。サービスの中身を直接読めるテストヘルパーを用意し、Gem自身の復号経路とは独立に保存内容を検証する。
 - [x] Active Storage導入済みのDBに子テーブルだけを作るインストール用マイグレーションを用意する。適用前後で標準テーブルの定義と既存Blobのデータが一致することをテストする。

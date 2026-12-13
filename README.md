@@ -13,7 +13,7 @@ end
 
 Ruby 3.2以上、Rails 8.1系向け。初版の暗号化添付はDiskとS3、および `has_one_attached` が対象です。
 
-1. Gemfileに `gem "active_storage_encrypt", path: "/path/to/active_storage-encryption"` を追加して `bundle install`。S3利用時は通常どおり `aws-sdk-s3` をアプリに追加します。
+1. Gemfileに `gem "activestorage_encrypt", path: "/path/to/active_storage-encryption", require: "active_storage/encrypt"` を追加して `bundle install`。S3利用時は通常どおり `aws-sdk-s3` をアプリに追加します。
 2. 新規アプリでは先に `bin/rails active_storage:install` を実行します。続いて `bin/rails generate active_storage:encrypt:install` と `bin/rails db:migrate` を実行します。Gemのマイグレーションは `active_storage_encryptions` を作り、暗号化Blobごとに形式バージョンを1行保存します。
 3. 環境ごとに `openssl rand -base64 32` で専用鍵を生成し、Rails credentialsに格納します。以下は構造の例です。
 

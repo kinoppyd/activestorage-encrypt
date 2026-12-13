@@ -1,7 +1,7 @@
 require_relative "lib/active_storage/encrypt/version"
 
 Gem::Specification.new do |spec|
-  spec.name = "active_storage_encrypt"
+  spec.name = "activestorage_encrypt"
   spec.version = ActiveStorage::Encrypt::VERSION
   spec.authors = ["ActiveStorage::Encrypt contributors"]
   spec.summary = "Authenticated encryption for individual Active Storage attachments"
