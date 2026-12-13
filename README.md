@@ -70,4 +70,12 @@ v1はOpenSSLのAES-256-GCMを使います。ヘッダーには形式、鍵ID、�
 
 ## 開発時の検証
 
-`bundle exec rake test` でDiskのテストを実行します。S3はMoto等の使い捨て環境を用意し、例えば `S3_TEST_ENDPOINT=http://127.0.0.1:5001 bundle exec rake test` で同じスイートを実行します。テスト専用のランダムなバケットを作成し、終了時にそのバケットを片付けます。本番AWSの認証情報は不要です。`gem build active_storage_encrypt.gemspec` で配布用Gemを作成できます。
+`bundle exec rake test` でDiskのテストを実行します。`gem build active_storage_encrypt.gemspec` で配布用Gemを作成できます。
+
+S3の結合テストには、CIと同じ [VersityGW v1.12.0](https://github.com/versity/versitygw/releases/tag/v1.12.0) を使えます。OSに合うバイナリを展開し、`versitygw` にパスを通してから、テスト専用のサーバーを起動します。
+
+```sh
+ROOT_ACCESS_KEY=test ROOT_SECRET_KEY=test versitygw --port 127.0.0.1:5001 --health /health posix "$(mktemp -d)"
+```
+
+別のターミナルで `S3_TEST_ENDPOINT=http://127.0.0.1:5001 bundle exec rake test` を実行します。テストはランダムな名前のバケットを作成し、終了時にそのバケットを片付けます。サーバーは Ctrl+C で停止できます。
