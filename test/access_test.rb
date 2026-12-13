@@ -62,7 +62,10 @@ class AccessTest < StorageTest
     direct = result.fetch("direct_upload")
     if ENV["S3_TEST_ENDPOINT"]
       require "net/http"
-      response = Net::HTTP.put(URI(direct.fetch("url")), contents, direct.fetch("headers"))
+      url = URI(direct.fetch("url"))
+      response = Net::HTTP.start(url.host, url.port, use_ssl: url.scheme == "https") do |http|
+        http.put(url.request_uri, contents, direct.fetch("headers"))
+      end
       assert_equal "200", response.code
     else
       @client.put(URI(direct.fetch("url")).request_uri, params: contents, headers: direct.fetch("headers"))
